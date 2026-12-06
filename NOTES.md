@@ -1,5 +1,12 @@
-Android-Version: 1.0.63
+Android-Version: 1.0.64
 PC-Version: 1.2.34
+
+1.0.64 (Handy): Notfall, Wecker, Spotify und Tagesschau
+- Notfall: Jarvis schickt die WhatsApp mit deinem Standort jetzt selbst ab und ruft gleich danach an. Der Anruf startet direkt über das Telefon – auch, wenn WhatsApp schon offen ist. Selbst abschicken kann Jarvis nur mit eingeschalteter Jarvis-Bedienungshilfe; sonst sagt er dir das.
+- „Gute Nacht“ nennt nur noch echte Wecker aus deiner Uhr-App – Erinnerungen anderer Apps zählen nicht mehr als Wecker.
+- „Spiel meine Lieblingssongs“ spielt auf deinem Handy und nicht mehr auf einem Lautsprecher wie dem Echo Dot.
+- Briefing: Nach Terminen und Wetter läuft jetzt die aktuelle „tagesschau in 100 Sekunden“. „Stopp“ hält sie an.
+- Neu: Guten Morgen nach dem Wecker. Unter Mehr → Morgen-Briefing einschalten („Nach dem Wecker …“): Sobald du deinen Wecker ausschaltest, begrüßt dich Jarvis mit Terminen und Wetter und spielt die Tagesschau in 100 Sekunden. (Ohne „Jarvis an“ kommt eine Mitteilung zum Antippen.)
 
 1.0.63 / PC 1.2.34: Deinen PC von unterwegs steuern
 - Bist du nicht zu Hause, erreicht dein Handy deinen PC trotzdem – über den Jarvis-Server, Ende-zu-Ende verschlüsselt (der Server kann nichts mitlesen). Am Router musst du nichts einstellen. Der PC muss nur an sein und Jarvis laufen.
