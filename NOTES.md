@@ -1,5 +1,11 @@
-Android-Version: 1.0.64
+Android-Version: 1.0.65
 PC-Version: 1.2.34
+
+1.0.65 (Handy): Tagesschau mit Uhrzeit und Player, Feiertage sind keine Termine
+- Jarvis sagt jetzt immer, von wann die Tagesschau in 100 Sekunden ist – zum Beispiel „von 7:59 Uhr“ oder „von gestern, 23:58 Uhr“.
+- Während sie läuft, siehst du sie wie bei Spotify im Kontrollzentrum und auf dem Sperrbildschirm: Pause, Weiter, Zeitleiste, Beenden. Sprichst du Jarvis an, pausiert sie nur – „weiter“ setzt sie fort.
+- Feiertage wie Nikolaustag oder zweiter Advent zählen nicht mehr als Termine. Jarvis sagt stattdessen „Heute ist Nikolaustag und zweiter Advent“ – einmal, auch wenn sie in mehreren Kalendern stehen.
+- Derselbe Termin in mehreren Kalendern zählt nur einmal.
 
 1.0.64 (Handy): Notfall, Wecker, Spotify und Tagesschau
 - Notfall: Jarvis schickt die WhatsApp mit deinem Standort jetzt selbst ab und ruft gleich danach an. Der Anruf startet direkt über das Telefon – auch, wenn WhatsApp schon offen ist. Selbst abschicken kann Jarvis nur mit eingeschalteter Jarvis-Bedienungshilfe; sonst sagt er dir das.
