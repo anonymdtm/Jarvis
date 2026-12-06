@@ -1,5 +1,8 @@
-Android-Version: 1.0.65
+Android-Version: 1.0.66
 PC-Version: 1.2.34
+
+1.0.66 (Handy): Briefing nach jedem Wecker
+- „Nach dem Wecker“ (Mehr → Morgen-Briefing) gilt jetzt für jeden Wecker, egal zu welcher Uhrzeit. Jarvis begrüßt passend („Guten Morgen“, „Hallo“, „Guten Abend“) und spielt danach die Tagesschau in 100 Sekunden. Schlummern zählt nicht – erst wenn du den Wecker ausschaltest.
 
 1.0.65 (Handy): Tagesschau mit Uhrzeit und Player, Feiertage sind keine Termine
 - Jarvis sagt jetzt immer, von wann die Tagesschau in 100 Sekunden ist – zum Beispiel „von 7:59 Uhr“ oder „von gestern, 23:58 Uhr“.
