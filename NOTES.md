@@ -1,5 +1,9 @@
-Android-Version: 1.0.66
+Android-Version: 1.0.67
 PC-Version: 1.2.34
+
+1.0.67 (Handy): PC-Mitteilung ehrlich und wegwischbar
+- Die Mitteilung zur PC-Verbindung sagt jetzt, was wirklich ist: „Mit … verbunden“ nur, wenn dein PC antwortet – sonst „… ist gerade nicht erreichbar“.
+- Wischst du sie weg, bleibt sie weg (vorher kam sie beim Öffnen von Jarvis sofort zurück).
 
 1.0.66 (Handy): Briefing nach jedem Wecker
 - „Nach dem Wecker“ (Mehr → Morgen-Briefing) gilt jetzt für jeden Wecker, egal zu welcher Uhrzeit. Jarvis begrüßt passend („Guten Morgen“, „Hallo“, „Guten Abend“) und spielt danach die Tagesschau in 100 Sekunden. Schlummern zählt nicht – erst wenn du den Wecker ausschaltest.
