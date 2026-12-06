@@ -1,5 +1,5 @@
 Android-Version: 1.0.67
-PC-Version: 1.2.34
+PC-Version: 1.2.35
 
 1.0.67: PC-Mitteilung ehrlich und wegwischbar
 - Die Mitteilung zur PC-Verbindung sagt jetzt, was wirklich ist: „Mit … verbunden“ nur, wenn dein PC antwortet – sonst „… ist gerade nicht erreichbar“.
@@ -26,6 +26,13 @@ PC-Version: 1.2.34
 - „Zeig mir Monitor 1“ klappt unterwegs genauso (als Bilder statt Video). Ansehen ist kostenlos, steuern gibt es mit Premium – wie zu Hause.
 - Am PC abschaltbar: Einstellungen → Handy → „Von unterwegs erreichbar“.
 - PC-Updates laufen jetzt ganz ohne Klicks durch: Jarvis schließt sich, aktualisiert sich und startet neu.
+
+PC (1.2.35): Jarvis-Browser – Jarvis erledigt Sachen im Internet (Premium)
+- Sag zum Beispiel „Jarvis, such mir im Jarvis-Browser die günstigsten Flüge nach Mallorca im Mai“ oder „Leg mir im Jarvis-Browser bei Amazon Sony-Kopfhörer in den Warenkorb“. Jarvis öffnet sein eigenes Browser-Fenster, klickt und tippt selbst und sagt dir am Ende das Ergebnis. Du kannst dabei zusehen.
+- Den Browser bringt Jarvis selbst mit (beim ersten Mal etwa 170 MB) – Edge oder Chrome brauchst du dafür nicht.
+- Anmelden machst du selbst: Jarvis sagt Bescheid, du meldest dich im Fenster an und sagst „weiter“. Die Anmeldungen bleiben im Jarvis-Browser, getrennt von deinem normalen Browser.
+- Vor Kaufen, Senden oder Löschen fragt Jarvis immer. Passwörter und Zahlungsdaten tippt er nie ein, Bank- und Bezahlseiten bedient er nicht. „Stopp“ beendet die Aufgabe jederzeit, „Wie weit bist du?“ sagt dir, was er gerade macht.
+- Vom Handy aus: „Such mir am PC im Jarvis-Browser …“ – das Ergebnis bekommst du danach mit „Was hat der Browser am PC ergeben?“.
 
 PC (1.2.34): WhatsApp repariert
 - „Schreib meiner Prinzessin auf WhatsApp: Ich liebe dich“ findet jetzt den richtigen Chat – auch mit ungelesenen Nachrichten oder Emojis im Namen.
