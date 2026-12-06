@@ -1,5 +1,5 @@
 Android-Version: 1.0.67
-PC-Version: 1.2.35
+PC-Version: 1.2.36
 
 1.0.67: PC-Mitteilung ehrlich und wegwischbar
 - Die Mitteilung zur PC-Verbindung sagt jetzt, was wirklich ist: „Mit … verbunden“ nur, wenn dein PC antwortet – sonst „… ist gerade nicht erreichbar“.
@@ -26,6 +26,12 @@ PC-Version: 1.2.35
 - „Zeig mir Monitor 1“ klappt unterwegs genauso (als Bilder statt Video). Ansehen ist kostenlos, steuern gibt es mit Premium – wie zu Hause.
 - Am PC abschaltbar: Einstellungen → Handy → „Von unterwegs erreichbar“.
 - PC-Updates laufen jetzt ganz ohne Klicks durch: Jarvis schließt sich, aktualisiert sich und startet neu.
+
+PC (1.2.36): Anmelden im Jarvis-Browser geht jetzt
+- Google meldete beim Anmelden im Jarvis-Browser „Dieser Browser oder diese App ist unter Umständen nicht sicher“. Der Jarvis-Browser startet jetzt so, dass Webseiten ihn als ganz normalen Browser sehen – Anmelden bei Google, YouTube & Co. geht.
+- Ist der Jarvis-Browser beim Update noch offen, schließt Jarvis ihn einmal und startet ihn gleich wieder.
+- Während du dich anmeldest, hält sich Jarvis komplett aus der Seite raus.
+- Melde dich direkt auf der Webseite an (z. B. bei YouTube oder Amazon auf „Anmelden“) – oben rechts beim Profilbild des Browsers musst du dich nicht anmelden.
 
 PC (1.2.35): Jarvis-Browser – Jarvis erledigt Sachen im Internet (Premium)
 - Sag zum Beispiel „Jarvis, such mir im Jarvis-Browser die günstigsten Flüge nach Mallorca im Mai“ oder „Leg mir im Jarvis-Browser bei Amazon Sony-Kopfhörer in den Warenkorb“. Jarvis öffnet sein eigenes Browser-Fenster, klickt und tippt selbst und sagt dir am Ende das Ergebnis. Du kannst dabei zusehen.
