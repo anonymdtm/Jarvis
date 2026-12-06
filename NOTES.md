@@ -1,27 +1,27 @@
 Android-Version: 1.0.67
 PC-Version: 1.2.34
 
-1.0.67 (Handy): PC-Mitteilung ehrlich und wegwischbar
+1.0.67: PC-Mitteilung ehrlich und wegwischbar
 - Die Mitteilung zur PC-Verbindung sagt jetzt, was wirklich ist: „Mit … verbunden“ nur, wenn dein PC antwortet – sonst „… ist gerade nicht erreichbar“.
 - Wischst du sie weg, bleibt sie weg (vorher kam sie beim Öffnen von Jarvis sofort zurück).
 
-1.0.66 (Handy): Briefing nach jedem Wecker
+1.0.66: Briefing nach jedem Wecker
 - „Nach dem Wecker“ (Mehr → Morgen-Briefing) gilt jetzt für jeden Wecker, egal zu welcher Uhrzeit. Jarvis begrüßt passend („Guten Morgen“, „Hallo“, „Guten Abend“) und spielt danach die Tagesschau in 100 Sekunden. Schlummern zählt nicht – erst wenn du den Wecker ausschaltest.
 
-1.0.65 (Handy): Tagesschau mit Uhrzeit und Player, Feiertage sind keine Termine
+1.0.65: Tagesschau mit Uhrzeit und Player, Feiertage sind keine Termine
 - Jarvis sagt jetzt immer, von wann die Tagesschau in 100 Sekunden ist – zum Beispiel „von 7:59 Uhr“ oder „von gestern, 23:58 Uhr“.
 - Während sie läuft, siehst du sie wie bei Spotify im Kontrollzentrum und auf dem Sperrbildschirm: Pause, Weiter, Zeitleiste, Beenden. Sprichst du Jarvis an, pausiert sie nur – „weiter“ setzt sie fort.
 - Feiertage wie Nikolaustag oder zweiter Advent zählen nicht mehr als Termine. Jarvis sagt stattdessen „Heute ist Nikolaustag und zweiter Advent“ – einmal, auch wenn sie in mehreren Kalendern stehen.
 - Derselbe Termin in mehreren Kalendern zählt nur einmal.
 
-1.0.64 (Handy): Notfall, Wecker, Spotify und Tagesschau
+1.0.64: Notfall, Wecker, Spotify und Tagesschau
 - Notfall: Jarvis schickt die WhatsApp mit deinem Standort jetzt selbst ab und ruft gleich danach an. Der Anruf startet direkt über das Telefon – auch, wenn WhatsApp schon offen ist. Selbst abschicken kann Jarvis nur mit eingeschalteter Jarvis-Bedienungshilfe; sonst sagt er dir das.
 - „Gute Nacht“ nennt nur noch echte Wecker aus deiner Uhr-App – Erinnerungen anderer Apps zählen nicht mehr als Wecker.
 - „Spiel meine Lieblingssongs“ spielt auf deinem Handy und nicht mehr auf einem Lautsprecher wie dem Echo Dot.
 - Briefing: Nach Terminen und Wetter läuft jetzt die aktuelle „tagesschau in 100 Sekunden“. „Stopp“ hält sie an.
 - Neu: Guten Morgen nach dem Wecker. Unter Mehr → Morgen-Briefing einschalten („Nach dem Wecker …“): Sobald du deinen Wecker ausschaltest, begrüßt dich Jarvis mit Terminen und Wetter und spielt die Tagesschau in 100 Sekunden. (Ohne „Jarvis an“ kommt eine Mitteilung zum Antippen.)
 
-1.0.63 / PC 1.2.34: Deinen PC von unterwegs steuern
+1.0.63: Deinen PC von unterwegs steuern
 - Bist du nicht zu Hause, erreicht dein Handy deinen PC trotzdem – über den Jarvis-Server, Ende-zu-Ende verschlüsselt (der Server kann nichts mitlesen). Am Router musst du nichts einstellen. Der PC muss nur an sein und Jarvis laufen.
 - „Zeig mir Monitor 1“ klappt unterwegs genauso (als Bilder statt Video). Ansehen ist kostenlos, steuern gibt es mit Premium – wie zu Hause.
 - Am PC abschaltbar: Einstellungen → Handy → „Von unterwegs erreichbar“.
