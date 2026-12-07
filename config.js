@@ -7,7 +7,7 @@ window.JARVIS_SITE = {
   setupName: "Jarvis-Setup.exe",
   // die neueste Version – steht direkt an den Download-Knöpfen (ohne Anfrage bei GitHub, also ohne Einwilligung).
   // Wird beim Veröffentlichen automatisch eingetragen (Workflow „Veröffentlichen“), hier also nichts von Hand ändern.
-  androidVersion: "1.0.68",
+  androidVersion: "1.0.69",
   pcVersion: "1.2.36",
   versionDate: "2026-12-07",
   // der Stand je Kachel (eine neue PC-Version allein lässt das Android-Datum stehen) – trägt der Workflow ebenfalls ein
