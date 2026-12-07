@@ -1,5 +1,12 @@
-Android-Version: 1.0.67
+Android-Version: 1.0.68
 PC-Version: 1.2.36
+
+1.0.68: Tagesschau nach dem Wecker zuverlässig, Stundenplan aus EduPage
+- Seit Android 15 darf eine App im Hintergrund keinen Ton mehr starten. Darum öffnet sich Jarvis nach dem Wecker jetzt selbst, begrüßt dich und spielt die Tagesschau. Ist das Handy gesperrt, startet das Briefing, sobald du es entsperrst. Dafür braucht es die Jarvis-Bedienungshilfe (oder „Jarvis an“) – sonst kommt wie bisher eine Mitteilung zum Antippen.
+- Bleibst du nach dem Ausschalten in der Uhr-App, wartet Jarvis nicht mehr ewig.
+- Einen neu gestellten Wecker erkennt Jarvis jetzt auch, wenn Android ihn nicht meldet.
+- In Mehr → Mein Tag steht, was beim letzten Wecker passiert ist und wann der nächste ist.
+- Neu: Stundenplan aus EduPage. In Mehr → Mein Tag einschalten und mit deinem EduPage-Zugang anmelden (bleibt verschlüsselt nur auf dem Handy). Jarvis sagt dann im Briefing, wie viele Stunden du hast und was ausfällt oder vertreten wird – frisch abgerufen, nicht von gestern. Du kannst auch fragen: „Fällt morgen was aus?“ oder „Wie sieht mein Stundenplan am Freitag aus?“
 
 1.0.67: PC-Mitteilung ehrlich und wegwischbar
 - Die Mitteilung zur PC-Verbindung sagt jetzt, was wirklich ist: „Mit … verbunden“ nur, wenn dein PC antwortet – sonst „… ist gerade nicht erreichbar“.
