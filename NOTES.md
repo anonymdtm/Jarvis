@@ -1,5 +1,9 @@
-Android-Version: 1.0.69
+Android-Version: 1.0.70
 PC-Version: 1.2.36
+
+1.0.70: Stundenplan Stunde für Stunde
+- Jarvis sagt jetzt jede Stunde einzeln: Fach, Klausur, Vertretung und Ausfall – z. B. „3. und 4. Stunde: SOL statt Religion – Vertretung: … statt …“.
+- Vertretungen werden jetzt dort gelesen, wo EduPage sie tatsächlich vermerkt (die in der App durchgestrichenen Angaben).
 
 1.0.69: Stundenplan genauer
 - Klausuren zählen jetzt als Unterrichtsstunden und werden an der richtigen Stunde genannt („Achtung: In der 1. und 2. Stunde Mathematik: Klausur“).
