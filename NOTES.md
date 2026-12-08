@@ -1,5 +1,8 @@
-Android-Version: 1.0.70
+Android-Version: 1.0.71
 PC-Version: 1.2.36
+
+1.0.71: Weck-Briefing bei mehreren Weckern
+- Zwei Wecker kurz hintereinander (z. B. 6:40 und 6:45) hielt Jarvis für „Schlummern“ und wartete – jetzt startet das Briefing nach dem Ausschalten. Schlummern wird nur noch erkannt, wenn wirklich ein neuer Wecker dazukommt.
 
 1.0.70: Stundenplan Stunde für Stunde
 - Jarvis sagt jetzt jede Stunde einzeln: Fach, Klausur, Vertretung und Ausfall – z. B. „3. und 4. Stunde: SOL statt Religion – Vertretung: … statt …“.
