@@ -621,6 +621,7 @@ function handleUpgrade(req, socket, head) {
 }
 
 // ---------------------------------------------------------------- Premium (1.3.0, siehe premium.js)
+const admin = require("./admin.js");
 const premiumByIp = limiter(30, 2000);
 const adminByIp = limiter(6, 60);                      // (wer das Verwaltungs-Passwort rät, kommt nicht weit)
 const imageByDevice = limiter(Number(env.IMAGE_PER_MINUTE || 4), Number(env.IMAGE_PER_DAY || 60));
@@ -630,13 +631,28 @@ async function handlePremium(req, res) {
   if (req.method === "GET" && req.url === "/admin") {
     res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-frame-options": "DENY",
       "x-content-type-options": "nosniff", "referrer-policy": "no-referrer" });
-    return res.end(premium.ADMIN_PAGE);
+    return res.end(admin.PAGE);
+  }
+  // 1.11.0: Verwaltungs-Passwort vergessen → Code an die hinterlegte E-Mail, dann ein neues setzen (siehe admin.js)
+  if (req.method === "POST" && /^\/v1\/premium\/admin\/(forgot|reset|info|recovery)$/.test(req.url)) {
+    const limit = adminByIp(ip);
+    if (limit) return send(res, 429, { error: limit });
+    let body;
+    try { body = JSON.parse(await readBody(req, 2000) || "{}"); } catch (e) { return send(res, 400, { error: "kaputte Anfrage" }); }
+    const log = (t) => console.log(new Date().toISOString(), t);
+    try {
+      if (req.url.endsWith("/forgot")) return send(res, 200, await admin.forgot(body.email, log));
+      if (req.url.endsWith("/reset")) return send(res, 200, await admin.reset(body.code, body.password, log));
+      if (!(await admin.check(req.headers["x-admin-token"] || ""))) return send(res, 401, { error: "Falsches Passwort." });
+      if (req.url.endsWith("/info")) return send(res, 200, await admin.info());
+      return send(res, 200, await admin.setRecovery(body.email));
+    } catch (e) { return send(res, e.status || 500, { error: e.status ? e.message : "Fehler" }); }
   }
   if (req.method === "POST" && req.url === "/v1/premium/admin/code") {
     const limit = adminByIp(ip);
     if (limit) return send(res, 429, { error: limit });
-    if (!premium.CFG.admin || premium.CFG.admin.length < 12 || !premium.on()) return send(res, 503, { error: "Premium ist auf dem Server noch nicht eingerichtet (ADMIN_TOKEN und PREMIUM_SECRET)." });
-    if (!sameSecret(req.headers["x-admin-token"] || "", premium.CFG.admin)) return send(res, 401, { error: "Falsches Passwort." });
+    if (!(await admin.configured()) || !premium.on()) return send(res, 503, { error: "Premium ist auf dem Server noch nicht eingerichtet (ADMIN_TOKEN und PREMIUM_SECRET)." });
+    if (!(await admin.check(req.headers["x-admin-token"] || ""))) return send(res, 401, { error: "Falsches Passwort." });
     let body;
     try { body = JSON.parse(await readBody(req, 2000) || "{}"); } catch (e) { return send(res, 400, { error: "kaputte Anfrage" }); }
     try {
