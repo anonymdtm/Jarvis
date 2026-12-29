@@ -1,5 +1,5 @@
 Android-Version: 1.0.78
-PC-Version: 1.2.41
+PC-Version: 1.2.42
 
 1.0.78: Notfall-Knopf komplett neu
 - Zuerst geht eine SMS mit deinem Standort raus: still im Hintergrund und auch ohne Internet. Dann kommt die WhatsApp, und erst danach startet der Anruf. Vorher legte sich der Anruf sofort über WhatsApp, und die Nachricht blieb ungesendet liegen.
@@ -73,6 +73,10 @@ PC-Version: 1.2.41
 - „Zeig mir Monitor 1“ klappt unterwegs genauso (als Bilder statt Video). Ansehen ist kostenlos, steuern gibt es mit Premium – wie zu Hause.
 - Am PC abschaltbar: Einstellungen → Handy → „Von unterwegs erreichbar“.
 - PC-Updates laufen jetzt ganz ohne Klicks durch: Jarvis schließt sich, aktualisiert sich und startet neu.
+
+PC (1.2.42): Ein Sprachkanal ist kein Anruf
+- Gehst du mit dem Handy in denselben Discord-Sprachkanal, in dem du am PC schon bist, wirft Discord den PC raus. Jarvis hielt das für einen Anruf des Kanals und rief dein Handy an. Das ist behoben: Sprachkanäle auf Servern zählen nie als Anruf, und sie werden auch nicht mehr als Kontakt gemerkt.
+- Bist du nicht am PC, klingelt dein Handy nur noch, solange es auf Discord wirklich noch klingelt. Hat der Anrufer schon aufgegeben oder bist du am Handy rangegangen, bleibt Jarvis still.
 
 PC (1.2.41): „PC vom Handy einschalten“ erkennt die Windows-Einstellung
 - Jarvis liest jetzt richtig, ob Windows nach dem Aufwachen nach der PIN fragt – egal, wie Windows die Einstellung nennt. Hast du sie selbst auf „Nie“ gestellt (Einstellungen → Konten → Anmeldeoptionen), reicht ein Klick auf „Fürs Einschalten vom Handy vorbereiten“, und Jarvis passt auf.
