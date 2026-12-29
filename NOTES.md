@@ -1,5 +1,8 @@
-Android-Version: 1.0.75
+Android-Version: 1.0.76
 PC-Version: 1.2.41
+
+1.0.76: Kürzeres „Gute Nacht“
+- Hast du keinen Wecker gestellt, sagt Jarvis das nur noch kurz – ohne „Sag zum Beispiel: Weck mich um sieben“.
 
 1.0.75: Text vom Handy an den PC schicken
 - Neu: Markiere irgendwo Text (z. B. in Chrome) – im Menü steht jetzt „An PC senden“. Ein Tipp, und am PC kannst du ihn mit Strg + V einfügen. Geht auch über Teilen → „An PC senden“. (Android erlaubt Apps das Lesen der Zwischenablage nur, solange sie offen sind – darum dieser Weg.)
