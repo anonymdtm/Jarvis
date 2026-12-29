@@ -645,7 +645,7 @@ async function handlePremium(req, res) {
       if (req.url.endsWith("/reset")) return send(res, 200, await admin.reset(body.code, body.password, log));
       if (!(await admin.check(req.headers["x-admin-token"] || ""))) return send(res, 401, { error: "Falsches Passwort." });
       if (req.url.endsWith("/info")) return send(res, 200, await admin.info());
-      return send(res, 200, await admin.setRecovery(body.email));
+      return send(res, 200, await admin.setRecovery(body.email, log));
     } catch (e) { return send(res, e.status || 500, { error: e.status ? e.message : "Fehler" }); }
   }
   if (req.method === "POST" && req.url === "/v1/premium/admin/code") {

@@ -8,6 +8,7 @@
 // oder bei Render als ADMIN_EMAIL. „Passwort vergessen?“ schickt an genau diese Adresse einen 6-stelligen Code (10 Minuten gültig,
 // höchstens 5 Versuche, höchstens 3 Mails pro Stunde). Mit dem Code setzt man ein neues Passwort (mindestens 12 Zeichen).
 // Die Adresse steht nie im Code; die Seite zeigt sie nur gekürzt.
+// 1.11.1: Nach dem Ändern kommt eine Bestätigung („Passwort wurde geändert“); ändert jemand die Adresse, erfährt es die alte.
 // Gespeichert (Upstash, sonst nur bis zum Neustart): jarvis:admin:pw = scrypt-Hash, jarvis:admin:email, jarvis:admin:reset (Code-Hash, 10 Min.).
 "use strict";
 const crypto = require("crypto");
@@ -84,10 +85,19 @@ async function info() {
   return { email: masked(e), fromRender: !norm(await get(KEY_MAIL)) && Boolean(norm(env.ADMIN_EMAIL)), mail: account.canMail(),
     persistent: account.persistent() };
 }
-async function setRecovery(email) {
+async function setRecovery(email, logFn = () => {}) {
   const e = norm(email);
   if (!EMAIL_RX.test(e)) throw Object.assign(new Error("Das sieht nicht nach einer E-Mail-Adresse aus."), { status: 400 });
+  const old = await recoveryEmail();
   await set(KEY_MAIL, e);
+  if (old && old !== e) notify(old, "Die E-Mail für deine Jarvis-Verwaltung wurde geändert", [
+    `Die E-Mail-Adresse zum Zurücksetzen des Jarvis-Verwaltungs-Passworts wurde am ${when()} auf ${masked(e)} geändert.`,
+    "Warst du das nicht, trag deine Adresse auf der Verwaltungsseite wieder ein (dafür brauchst du das Passwort oder das ADMIN_TOKEN aus Render).",
+  ], logFn);
+  if (old !== e) notify(e, "Diese E-Mail ist jetzt für deine Jarvis-Verwaltung hinterlegt", [
+    `Ab jetzt schickt „Passwort vergessen?“ auf der Jarvis-Verwaltungsseite den Code an diese Adresse (eingetragen am ${when()}).`,
+    "Warst du das nicht, kannst du diese Mail ignorieren.",
+  ], logFn);
   return info();
 }
 
@@ -137,7 +147,35 @@ async function reset(code, password, log = () => {}) {
   await set(KEY_PW, hashPw(pw));
   await del(KEY_RESET);
   log("Verwaltung: neues Passwort gesetzt");
+  const to = await recoveryEmail();                      // (1.11.1: Bestätigung wie bei den Großen – „Passwort wurde geändert“)
+  if (to) notify(to, "Dein Jarvis-Verwaltungs-Passwort wurde geändert", [
+    `Das Verwaltungs-Passwort deines Jarvis-Servers wurde am ${when()} geändert.`,
+    "Warst du das selbst, ist alles in Ordnung – du musst nichts tun.",
+    "Warst du es nicht: Setz es sofort über „Passwort vergessen?“ auf der Verwaltungsseite neu. Das ADMIN_TOKEN bei Render (Environment) gilt außerdem immer.",
+  ], log);
   return { ok: true, text: "Neues Passwort gespeichert. Du kannst es jetzt oben eintragen." + (account.persistent() ? "" : " (Achtung: ohne Upstash vergisst der Server es beim nächsten Neustart.)") };
+}
+
+/** Uhrzeit in deutscher Zeit, z. B. „29.12.2026 um 02:54 Uhr“. */
+function when(d = new Date()) {
+  const f = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  return f.format(d).replace(", ", " um ") + " Uhr";
+}
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+/** Hinweis-Mail (ohne Code) – Fehler nur ins Log, die Änderung selbst gilt trotzdem. */
+function notify(to, subject, lines, log = () => {}) {
+  if (!account.canMail()) return Promise.resolve(false);
+  const c = account.CFG;
+  const text = lines.join("\n\n") + "\n\nJarvis – Warpline Games";
+  const html = lines.map((l) => `<p>${esc(l)}</p>`).join("") + "<p>Jarvis – Warpline Games</p>";
+  return fetch(`${c.brevoBase.replace(/\/+$/, "")}/v3/smtp/email`, {
+    method: "POST", signal: AbortSignal.timeout(15_000),
+    headers: { "api-key": c.brevo, "content-type": "application/json", accept: "application/json" },
+    body: JSON.stringify({ sender: { name: "Jarvis", email: c.from }, to: [{ email: to }], subject, textContent: text, htmlContent: html }),
+  }).then((r) => {
+    if (!r.ok) log(`WICHTIG: Hinweis-Mail „${subject}“ ging nicht raus (HTTP ${r.status})`);
+    return r.ok;
+  }).catch(() => { log(`WICHTIG: Hinweis-Mail „${subject}“ ging nicht raus (keine Verbindung)`); return false; });
 }
 
 async function sendMail(to, code, log) {
@@ -206,4 +244,4 @@ $("sGo").onclick=async()=>{const o=$("sOut");if($("f1").value!==$("f2").value){o
 o.textContent="…";const j=await post("/v1/premium/admin/reset",{code:$("fc").value,password:$("f1").value});o.textContent=j.error||j.text;
 if(!j.error){$("t").value="";try{sessionStorage.removeItem("jt")}catch(e){}}};</script></html>`;
 
-module.exports = { configured, check, info, setRecovery, forgot, reset, masked, PAGE, MIN_PW, _mem: mem, _sentAt: sentAt };
+module.exports = { configured, check, info, setRecovery, forgot, reset, masked, when, PAGE, MIN_PW, _mem: mem, _sentAt: sentAt };

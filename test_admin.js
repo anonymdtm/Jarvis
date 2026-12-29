@@ -48,6 +48,9 @@ const fake = http.createServer((req, res) => {
       assert.strictEqual((await post("/v1/premium/admin/recovery", { email: "keine-adresse" }, "verwaltung-geheim-1234")).status, 400);
       r = await post("/v1/premium/admin/recovery", { email: " Sebastian@Example.de " }, "verwaltung-geheim-1234");
       assert.strictEqual(r.status, 200, JSON.stringify(r.j)); assert.strictEqual(r.j.email, "se…@example.de");
+      await new Promise((ok2) => setTimeout(ok2, 300));
+      assert.strictEqual(mails.length, 1); assert.ok(/jetzt für deine Jarvis-Verwaltung hinterlegt/.test(mails[0].subject));
+      assert.strictEqual(mails[0].to[0].email, "sebastian@example.de"); mails.length = 0;
       r = await post("/v1/premium/admin/info", {}, "verwaltung-geheim-1234");
       assert.strictEqual(r.j.email, "se…@example.de"); assert.ok(!JSON.stringify(r.j).includes("sebastian@"));
       ok("E-Mail hinterlegen nur mit Passwort; angezeigt wird sie nur gekürzt");
@@ -69,6 +72,11 @@ const fake = http.createServer((req, res) => {
       assert.strictEqual(r.status, 400); assert.ok(/mindestens 12/.test(r.j.error));
       r = await post("/v1/premium/admin/reset", { code, password: "ganz-neues-passwort-1" });
       assert.strictEqual(r.status, 200, JSON.stringify(r.j));
+      await new Promise((ok2) => setTimeout(ok2, 300));
+      const conf = mails.at(-1);
+      assert.ok(/Passwort wurde geändert/.test(conf.subject) && conf.to[0].email === "sebastian@example.de" && /Uhr/.test(conf.textContent)
+        && /Passwort vergessen/.test(conf.textContent) && !/ganz-neues-passwort/.test(conf.textContent));
+      ok("nach dem Ändern: Bestätigungs-Mail „Passwort wurde geändert“ (ohne das Passwort)");
       assert.strictEqual((await post("/v1/premium/admin/reset", { code, password: "noch-ein-passwort-22" })).status, 400, "ein Code nur einmal");
       ok("falscher Code zählt runter, zu kurzes Passwort wird abgelehnt, richtiger Code setzt das neue Passwort – nur einmal");
 
@@ -88,7 +96,15 @@ const fake = http.createServer((req, res) => {
       assert.strictEqual(r.status, 429);
       ok("höchstens 3 Mails pro Stunde");
 
+      mails.length = 0;
+      r = await post("/v1/premium/admin/recovery", { email: "neu@example.org" }, "ganz-neues-passwort-1");
+      assert.strictEqual(r.status, 200);
+      await new Promise((ok2) => setTimeout(ok2, 300));
+      assert.ok(mails.some((m) => m.to[0].email === "sebastian@example.de" && /wurde geändert/.test(m.subject) && /ne…@example\.org/.test(m.textContent)));
+      assert.ok(mails.some((m) => m.to[0].email === "neu@example.org" && /hinterlegt/.test(m.subject)));
+      ok("Adresse geändert: die alte erfährt es, die neue bekommt eine Bestätigung");
       assert.strictEqual(admin.masked("ab@x.de"), "a…@x.de");
+      assert.ok(/^\d\d\.\d\d\.\d{4} um \d\d:\d\d Uhr$/.test(admin.when(new Date("2026-12-29T01:54:00Z"))), admin.when(new Date("2026-12-29T01:54:00Z")));
       console.log("test_admin: alles ok");
       process.exit(0);
     } catch (e) {
