@@ -1,5 +1,8 @@
-Android-Version: 1.0.74
+Android-Version: 1.0.75
 PC-Version: 1.2.39
+
+1.0.75: Text vom Handy an den PC schicken
+- Neu: Markiere irgendwo Text (z. B. in Chrome) – im Menü steht jetzt „An PC senden“. Ein Tipp, und am PC kannst du ihn mit Strg + V einfügen. Geht auch über Teilen → „An PC senden“. (Android erlaubt Apps das Lesen der Zwischenablage nur, solange sie offen sind – darum dieser Weg.)
 
 1.0.74: PC vom Handy einschalten
 - Neu: „Mach den PC an“. Liegt dein PC im Energiesparmodus, weckt Jarvis ihn über das WLAN auf und sagt dir Bescheid, sobald er da ist – dann z. B. „Zeig mir Monitor 1“. Geht zu Hause im WLAN, wenn der PC per LAN-Kabel angeschlossen ist. (Braucht Jarvis für PC 1.2.38, einmal eingerichtet unter Einstellungen → Handy.)
