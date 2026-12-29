@@ -1,5 +1,8 @@
-Android-Version: 1.0.71
+Android-Version: 1.0.72
 PC-Version: 1.2.36
+
+1.0.72: Neuer Premium-Code nach Ablauf
+- Ist Premium abgelaufen oder das Budget aufgebraucht, kannst du unter Premium wieder einen neuen Code eintragen – vorher fehlte das Feld dann.
 
 1.0.71: Weck-Briefing bei mehreren Weckern
 - Zwei Wecker kurz hintereinander (z. B. 6:40 und 6:45) hielt Jarvis für „Schlummern“ und wartete – jetzt startet das Briefing nach dem Ausschalten. Schlummern wird nur noch erkannt, wenn wirklich ein neuer Wecker dazukommt.
