@@ -1,5 +1,5 @@
 Android-Version: 1.0.74
-PC-Version: 1.2.38
+PC-Version: 1.2.39
 
 1.0.74: PC vom Handy einschalten
 - Neu: „Mach den PC an“. Liegt dein PC im Energiesparmodus, weckt Jarvis ihn über das WLAN auf und sagt dir Bescheid, sobald er da ist – dann z. B. „Zeig mir Monitor 1“. Geht zu Hause im WLAN, wenn der PC per LAN-Kabel angeschlossen ist. (Braucht Jarvis für PC 1.2.38, einmal eingerichtet unter Einstellungen → Handy.)
@@ -57,6 +57,10 @@ PC-Version: 1.2.38
 - „Zeig mir Monitor 1“ klappt unterwegs genauso (als Bilder statt Video). Ansehen ist kostenlos, steuern gibt es mit Premium – wie zu Hause.
 - Am PC abschaltbar: Einstellungen → Handy → „Von unterwegs erreichbar“.
 - PC-Updates laufen jetzt ganz ohne Klicks durch: Jarvis schließt sich, aktualisiert sich und startet neu.
+
+PC (1.2.39): „Verschieb Jarvis auf Monitor 2“ klappt
+- „Verschieb Jarvis auf Monitor 2“ (oder „Öffne Jarvis auf Monitor 2“) verschiebt jetzt wirklich das Jarvis-Fenster – vorher erwischte Jarvis manchmal den roten Rahmen der Bildschirmübertragung.
+- Jarvis merkt sich, wo sein Fenster war (Monitor, Größe, maximiert) und öffnet es dort wieder – auch nach einem Neustart oder Update. Ziehst du es von Hand auf einen anderen Monitor, bleibt es dort.
 
 PC (1.2.38): PC vom Handy einschalten, Updates sichtbar
 - Neu unter Einstellungen → Handy: „PC vom Handy einschalten“. Ein Klick auf „Fürs Einschalten vom Handy vorbereiten“ (und „Ja“ im Windows-Fenster) stellt Windows passend ein. Dann noch im BIOS „ErP Ready“ aus und „Resume By PCI-E Device“ an.
