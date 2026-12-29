@@ -1,5 +1,12 @@
-Android-Version: 1.0.77
+Android-Version: 1.0.78
 PC-Version: 1.2.41
+
+1.0.78: Notfall-Knopf komplett neu
+- Zuerst geht eine SMS mit deinem Standort raus: still im Hintergrund und auch ohne Internet. Dann kommt die WhatsApp, und erst danach startet der Anruf. Vorher legte sich der Anruf sofort über WhatsApp, und die Nachricht blieb ungesendet liegen.
+- Der Standort ist jetzt frisch. Jarvis sucht ihn schon während des Countdowns und schreibt dazu, wie genau er ist. Kommt kurz danach ein viel besserer, schickt er ihn einmal nach.
+- Neuer Notfall-Bildschirm mit großem Countdown, „Jetzt sofort“ und „Abbrechen“. Danach siehst du, was wirklich rausging, und kannst nochmal anrufen, die 112 öffnen oder Entwarnung schicken.
+- „Jarvis, Notfall“ hat jetzt auch einen Countdown. Sag „Stopp“, wenn es ein Versehen war.
+- Neu: „Notfall prüfen und testen“ (Einstellungen → Sicherheit & Notfall → Notfall, oder sag „Notfall testen“). Dort siehst du, was noch fehlt, und kannst alles ohne Anruf ausprobieren. Die SMS musst du Jarvis dort einmal erlauben.
 
 1.0.77: „Gute Nacht“ startet den Samsung-Schlafmodus
 - Bei „Gute Nacht“ zeigt Jarvis kurz die Benachrichtigung „JarvisSchlafmodus“. Mit einer Samsung-Routine (Modi und Routinen → Wenn: Benachrichtigung von Jarvis mit „JarvisSchlafmodus“ → Dann: Modus einschalten: Schlaf) geht so dein Schlafmodus an. Ohne Routine schaltet Jarvis wie bisher „Nicht stören“ ein.
