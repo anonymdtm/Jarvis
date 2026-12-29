@@ -1,5 +1,8 @@
-Android-Version: 1.0.76
+Android-Version: 1.0.77
 PC-Version: 1.2.41
+
+1.0.77: „Gute Nacht“ startet den Samsung-Schlafmodus
+- Bei „Gute Nacht“ zeigt Jarvis kurz die Benachrichtigung „JarvisSchlafmodus“. Mit einer Samsung-Routine (Modi und Routinen → Wenn: Benachrichtigung von Jarvis mit „JarvisSchlafmodus“ → Dann: Modus einschalten: Schlaf) geht so dein Schlafmodus an. Ohne Routine schaltet Jarvis wie bisher „Nicht stören“ ein.
 
 1.0.76: Kürzeres „Gute Nacht“
 - Hast du keinen Wecker gestellt, sagt Jarvis das nur noch kurz – ohne „Sag zum Beispiel: Weck mich um sieben“.
