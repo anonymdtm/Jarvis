@@ -1,5 +1,9 @@
-Android-Version: 1.0.73
-PC-Version: 1.2.37
+Android-Version: 1.0.74
+PC-Version: 1.2.38
+
+1.0.74: PC vom Handy einschalten
+- Neu: „Mach den PC an“. Liegt dein PC im Energiesparmodus, weckt Jarvis ihn über das WLAN auf und sagt dir Bescheid, sobald er da ist – dann z. B. „Zeig mir Monitor 1“. Geht zu Hause im WLAN, wenn der PC per LAN-Kabel angeschlossen ist. (Braucht Jarvis für PC 1.2.38, einmal eingerichtet unter Einstellungen → Handy.)
+- Neu: „Leg den PC schlafen“ und „Sperr den PC“ – direkt vom Handy.
 
 1.0.73: Ton bei der Bildschirmübertragung, Zwischenablage mit dem PC
 - Schaust du dir zu Hause deinen PC-Bildschirm an, hörst du jetzt auch den Ton – z. B. wenn dort ein Film läuft. Oben in der Leiste schaltet „🔊 Ton“ ihn aus und wieder an. (Braucht Jarvis für PC 1.2.37.)
@@ -53,6 +57,12 @@ PC-Version: 1.2.37
 - „Zeig mir Monitor 1“ klappt unterwegs genauso (als Bilder statt Video). Ansehen ist kostenlos, steuern gibt es mit Premium – wie zu Hause.
 - Am PC abschaltbar: Einstellungen → Handy → „Von unterwegs erreichbar“.
 - PC-Updates laufen jetzt ganz ohne Klicks durch: Jarvis schließt sich, aktualisiert sich und startet neu.
+
+PC (1.2.38): PC vom Handy einschalten, Updates sichtbar
+- Neu unter Einstellungen → Handy: „PC vom Handy einschalten“. Ein Klick auf „Fürs Einschalten vom Handy vorbereiten“ (und „Ja“ im Windows-Fenster) stellt Windows passend ein. Dann noch im BIOS „ErP Ready“ aus und „Resume By PCI-E Device“ an.
+- Weckst du den PC vom Handy, fragt er nicht nach der PIN – du kannst ihn gleich vom Handy ansehen und steuern. Weckt ihn jemand anderes auf (Maus, Tastatur), sperrt Jarvis ihn wieder; nach 10 Minuten ohne Benutzung auch.
+- Neu: „Leg den PC schlafen“ (Energiesparmodus).
+- Updates zeigen jetzt einen Fortschrittsbalken und schließen sich selbst. Startest du Jarvis, während das Update noch läuft, wartet er, bis es fertig ist.
 
 PC (1.2.37): Ton aufs Handy, gemeinsame Zwischenablage
 - Solange dein Handy zu Hause deinen Bildschirm anschaut, hört es auch, was aus den Lautsprechern kommt.
