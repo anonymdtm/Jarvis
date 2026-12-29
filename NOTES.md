@@ -1,5 +1,5 @@
 Android-Version: 1.0.75
-PC-Version: 1.2.40
+PC-Version: 1.2.41
 
 1.0.75: Text vom Handy an den PC schicken
 - Neu: Markiere irgendwo Text (z. B. in Chrome) – im Menü steht jetzt „An PC senden“. Ein Tipp, und am PC kannst du ihn mit Strg + V einfügen. Geht auch über Teilen → „An PC senden“. (Android erlaubt Apps das Lesen der Zwischenablage nur, solange sie offen sind – darum dieser Weg.)
@@ -60,6 +60,9 @@ PC-Version: 1.2.40
 - „Zeig mir Monitor 1“ klappt unterwegs genauso (als Bilder statt Video). Ansehen ist kostenlos, steuern gibt es mit Premium – wie zu Hause.
 - Am PC abschaltbar: Einstellungen → Handy → „Von unterwegs erreichbar“.
 - PC-Updates laufen jetzt ganz ohne Klicks durch: Jarvis schließt sich, aktualisiert sich und startet neu.
+
+PC (1.2.41): „PC vom Handy einschalten“ erkennt die Windows-Einstellung
+- Jarvis liest jetzt richtig, ob Windows nach dem Aufwachen nach der PIN fragt – egal, wie Windows die Einstellung nennt. Hast du sie selbst auf „Nie“ gestellt (Einstellungen → Konten → Anmeldeoptionen), reicht ein Klick auf „Fürs Einschalten vom Handy vorbereiten“, und Jarvis passt auf.
 
 PC (1.2.40): Einschalten vom Handy – Monitore an, Vorbereiten repariert
 - Nach „Mach den PC an“ gehen die Monitore jetzt von selbst an (Windows ließ sie nach dem Wecken übers Netzwerk aus, bis man eine Taste drückte) – und der PC schläft nicht nach zwei Minuten wieder ein.
