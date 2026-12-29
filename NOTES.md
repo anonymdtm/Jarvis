@@ -1,5 +1,9 @@
-Android-Version: 1.0.72
-PC-Version: 1.2.36
+Android-Version: 1.0.73
+PC-Version: 1.2.37
+
+1.0.73: Ton bei der Bildschirmübertragung, Zwischenablage mit dem PC
+- Schaust du dir zu Hause deinen PC-Bildschirm an, hörst du jetzt auch den Ton – z. B. wenn dort ein Film läuft. Oben in der Leiste schaltet „🔊 Ton“ ihn aus und wieder an. (Braucht Jarvis für PC 1.2.37.)
+- Neu: Zwischenablage teilen. Was du am PC kopierst, kannst du am Handy einfügen. Was du am Handy kopierst, landet beim nächsten Öffnen von Jarvis auf dem PC – oder sag „Schick die Zwischenablage an den PC“. Verschlüsselt; abschaltbar unter Mehr → PC.
 
 1.0.72: Neuer Premium-Code nach Ablauf
 - Ist Premium abgelaufen oder das Budget aufgebraucht, kannst du unter Premium wieder einen neuen Code eintragen – vorher fehlte das Feld dann.
@@ -49,6 +53,10 @@ PC-Version: 1.2.36
 - „Zeig mir Monitor 1“ klappt unterwegs genauso (als Bilder statt Video). Ansehen ist kostenlos, steuern gibt es mit Premium – wie zu Hause.
 - Am PC abschaltbar: Einstellungen → Handy → „Von unterwegs erreichbar“.
 - PC-Updates laufen jetzt ganz ohne Klicks durch: Jarvis schließt sich, aktualisiert sich und startet neu.
+
+PC (1.2.37): Ton aufs Handy, gemeinsame Zwischenablage
+- Solange dein Handy zu Hause deinen Bildschirm anschaut, hört es auch, was aus den Lautsprechern kommt.
+- Was du am PC kopierst, liegt auch in der Zwischenablage deines Handys – und umgekehrt. Passwörter aus Passwort-Managern werden nie übertragen. Abschaltbar unter Einstellungen → Handy → „Zwischenablage mit dem Handy teilen“.
 
 PC (1.2.36): Anmelden im Jarvis-Browser geht jetzt
 - Google meldete beim Anmelden im Jarvis-Browser „Dieser Browser oder diese App ist unter Umständen nicht sicher“. Der Jarvis-Browser startet jetzt so, dass Webseiten ihn als ganz normalen Browser sehen – Anmelden bei Google, YouTube & Co. geht.
