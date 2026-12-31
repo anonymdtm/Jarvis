@@ -71,6 +71,39 @@ server.listen(0, "127.0.0.1", async () => {
     remote.L.callMs = 60_000;
     ok("antwortet der PC nicht, bekommt das Handy nach seiner Wartezeit 504 (nicht ewig warten)");
 
+    // 1.12.0 Geräte-Liste: wer ist da?
+    {
+      const A = "11111111111111111111111111111111", B = "22222222222222222222222222222222";
+      const here = async (ids, who) => (await (await post("here", { ids, who })).json()).here;
+      let h = await here([A], "pc");
+      assert.deepStrictEqual(h[A], { pc: { on: false, ago: null }, phone: { on: false, ago: null } });
+      const w = post("wait", { ids: [A] });                      // der PC ist da (er wartet gerade)
+      await sleep(40);
+      h = await here([A, B], "phone");
+      assert.deepStrictEqual(h[A].pc, { on: true, ago: 0 });
+      assert.strictEqual(h[A].phone.on, true);
+      assert.strictEqual(h[B].pc.on, false);
+      ok("Geräte-Liste: wartet der PC, ist er „verbunden“; eine fremde Kennung sagt nichts");
+      h = await here([A], "pc");
+      assert.strictEqual(h[A].phone.on, true);
+      ok("Geräte-Liste: der PC sieht das Handy, das sich eben gemeldet hat (auch unterwegs)");
+      const ph = post("call", { id: A, box: BOX, to: 1000 });     // (Runde beenden, dann kommt der PC nicht wieder)
+      const g = (await (await w).json()).calls[0]; await post("answer", { cid: g.cid, box: ANSWER }); await ph;
+      remote.L.hereMs = 60; remote.L.phoneMs = 60; await sleep(90);
+      h = await here([A], "pc");
+      assert.strictEqual(h[A].pc.on, false); assert.ok(h[A].pc.ago !== null); assert.strictEqual(h[A].phone.on, false);
+      ok("Geräte-Liste: fragt der PC nicht mehr nach, ist er kurz darauf „nicht verbunden“ (mit Zeitpunkt)");
+      remote.L.hereMs = 12_000; remote.L.phoneMs = 45_000;
+      r = await post("here", { ids: ["kaputt"] }); assert.strictEqual(r.status, 400);
+      r = await post("here", { ids: [A] }, { "x-jarvis-token": "falsch" }); assert.strictEqual(r.status, 401);
+      remote.L.pcs = 3; for (let i = 0; i < 9; i++) await here([String(i).repeat(32)], "phone");
+      assert.ok(remote.handys.size <= 3, String(remote.handys.size)); remote.L.pcs = 5000;
+      ok("Geräte-Liste: ohne App-Schlüssel oder mit kaputter Kennung nichts; der Speicher bleibt begrenzt");
+      await here([A], "phone"); remote.forget(Date.now() + 6 * 86_400_000); assert.ok(remote.handys.has(A));
+      remote.forget(Date.now() + 8 * 86_400_000); assert.strictEqual(remote.handys.size, 0); assert.strictEqual(remote.pcs.has(A), false);
+      ok("Geräte-Liste: nach einer Woche ohne Lebenszeichen ist die Kennung vergessen");
+    }
+
     // das Handy gibt auf, bevor der PC abholt: die Frage wird nicht mehr ausgeliefert
     const ac = new AbortController();
     const gone = fetch(`${base}/call`, { method: "POST", headers: H, body: JSON.stringify({ id: ID, box: BOX, to: 5000 }), signal: ac.signal }).catch(() => null);

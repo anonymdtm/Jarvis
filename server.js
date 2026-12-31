@@ -39,10 +39,11 @@ const CFG = {
   // Standard: nur die kostenlosen OpenRouter-Modelle. Google erlaubt den KOSTENLOSEN Gemini-Zugang nicht in Apps für Nutzer in
   // der EU, der Schweiz und Großbritannien („You may use only Paid Services when making API Clients available to users in the
   // EEA …“, Gemini API Additional Terms) – Gemini also nur mit einem Google-Abrechnungskonto in MODELS_CHAT/MODELS_CODE eintragen.
-  chat: list(env.MODELS_CHAT, "or:@chat,or:@chat2,or:openrouter/free"),
+  chat: list(env.MODELS_CHAT, "or:@chat,or:@chat2,or:@strong,or:openrouter/free"),
   code: list(env.MODELS_CODE, "or:@code,or:@chat,or:openrouter/free"),
   vision: list(env.MODELS_VISION, "or:@vision,or:@vision2,or:openrouter/free"),   // Modelle, die Bilder ansehen können
   firstByteMs: Number(env.FIRST_BYTE_MS || 20000),       // so lange darf ein Modell bis zum ersten Wort brauchen
+  firstByteStrongMs: Number(env.FIRST_BYTE_STRONG_MS || 45000),   // … und eines, das vorher nachdenkt (GLM)
   perMinute: Number(env.LIMIT_PER_MINUTE || 12),         // pro Gerät
   perDay: Number(env.LIMIT_PER_DAY || 15),               // pro Gerät
   ipPerMinute: Number(env.LIMIT_IP_PER_MINUTE || 30),    // pro IP-Adresse (mehrere Handys im selben WLAN teilen sich eine)
@@ -176,9 +177,14 @@ function checkBody(body) {
 
 // ---------------------------------------------------------------- die kostenlosen OpenRouter-Modelle (Liste alle 12 Stunden)
 const CHAT_PREFS = ["gemma-4", "nemotron-3.5-super", "nemotron-3-nano", "gemma-3", "nemotron", "llama-4", "llama-3.3", "mistral-small"];
-const CODE_PREFS = ["north-mini-code", "coder", "devstral", "codestral", "inkling", "flint"];
+// 1.12.0: GLM 5.3 (Z.ai), seit Dezember gratis bei OpenRouter und im unabhängigen Vergleich weit vor Gemma und Nemotron. Es denkt
+// aber erst nach: für schwere Fragen und zum Programmieren zuerst, zum normalen Reden bleibt Gemma vorn (schnell).
+// (Gratis läuft es unterschiedlich schnell: erstes Wort mal nach 1, mal nach 35 Sekunden – darum springt nach 10 s ein anderes mit ein.)
+const STRONG_PREFS = ["glm-5", "nemotron-3.5-super", "nemotron-3-ultra", "nemotron"];
+const THINKS = /(?:^|[/:~])glm-/;                          // (denkt immer erst nach; es kennt nur low, high und max – low reicht hier)
+const CODE_PREFS = ["glm-5", "north-mini-code", "coder", "devstral", "codestral", "inkling", "flint"];
 const VISION_PREFS = ["gemma-4", "nemotron", "qwen", "llama-4", "gemma-3", "mistral-small", "kimi"];
-const free = { ids: [], vision: [], at: 0 };
+const free = { ids: [], vision: [], out: new Map(), at: 0 };   // (out: so viel darf ein Modell höchstens schreiben)
 async function freeModels() {
   if (free.ids.length && Date.now() - free.at < 12 * 3600_000) return free;
   try {
@@ -193,13 +199,14 @@ async function freeModels() {
     const ids = ok.map((m) => String(m.id));
     if (ids.length) {
       free.ids = ids;
+      free.out = new Map(ok.map((m) => [String(m.id), Number((m.top_provider || {}).max_completion_tokens) || 0]));
       free.vision = ok.filter((m) => ((m.architecture || {}).input_modalities || []).includes("image")).map((m) => String(m.id));
       free.at = Date.now();
     }
   } catch { /* (die alte Liste bleibt) */ }
   return free;
 }
-const BEST = { "or:@chat": [CHAT_PREFS, 0], "or:@chat2": [CHAT_PREFS, 1], "or:@code": [CODE_PREFS, 0], "or:@vision": [VISION_PREFS, 0], "or:@vision2": [VISION_PREFS, 1] };
+const BEST = { "or:@strong": [STRONG_PREFS, 0], "or:@chat": [CHAT_PREFS, 0], "or:@chat2": [CHAT_PREFS, 1], "or:@code": [CODE_PREFS, 0], "or:@vision": [VISION_PREFS, 0], "or:@vision2": [VISION_PREFS, 1] };
 async function resolve(entry) {
   if (!BEST[entry]) return entry;
   const f = await freeModels();
@@ -267,9 +274,9 @@ async function* sse(res) {
   if (rest) yield rest;
 }
 
-async function open(url, init, kind = "or", outside = null) {
+async function open(url, init, kind = "or", outside = null, firstMs = CFG.firstByteMs) {
   const ac = new AbortController();
-  const timer = setTimeout(() => ac.abort(), CFG.firstByteMs);
+  const timer = setTimeout(() => ac.abort(), firstMs);
   // (ein anderes Modell war schneller – diese Anfrage wird abgebrochen)
   if (outside) {
     if (outside.aborted) ac.abort();
@@ -326,14 +333,18 @@ async function* openrouter(model, system, messages, maxTokens, image, signal = n
     ? { role: m.role, content: [{ type: "text", text: m.content }, { type: "image_url", image_url: { url: `data:${image.mime};base64,${image.data}` } }] }
     : m));
   const msgs = (system ? [{ role: "system", content: system }] : []).concat(withImage);
+  const thinks = !meter && THINKS.test(model);
+  // (verlangt man mehr, als das Modell schreiben darf, findet OpenRouter gar keinen Anbieter → nie über seiner Grenze)
+  const room = Math.min(thinks ? Math.min(16000, Math.max(4000, maxTokens * 5)) : Math.min(8000, Math.max(1500, maxTokens * 4)), (!meter && free.out.get(model)) || Infinity);
   const { res, timer } = await open(`${CFG.openrouterBase}/chat/completions`, {
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${CFG.openrouterKey}`, "x-title": "Jarvis" },
     // (Denk-Modelle zählen ihr Nachdenken in max_tokens mit – Platz dafür lassen, die Antwort bleibt durch den Prompt kurz)
     // (meter: Premium – OpenRouter schickt am Ende mit, was die Antwort gekostet hat)
-    body: JSON.stringify({ model, messages: msgs, max_tokens: Math.min(8000, Math.max(1500, maxTokens * 4)), stream: true,
+    body: JSON.stringify({ model, messages: msgs, max_tokens: room, stream: true,
+      ...(thinks ? { reasoning: { effort: "low" } } : {}),
       ...(meter ? { usage: { include: true } } : {}) }),
-  }, "or", signal);
+  }, "or", signal, thinks ? CFG.firstByteStrongMs : CFG.firstByteMs);
   try {
     for await (const data of sse(res)) {
       if (data === "[DONE]") break;
@@ -353,11 +364,13 @@ async function wished(prefer, task) {
   if (!prefer || !prefer.length) return null;
   const f = await freeModels();
   const ids = task === "vision" ? f.vision : f.ids;
+  const found = [];
   for (const p of prefer) {
     const m = ids.find((x) => x !== "openrouter/free" && x.includes(p));
-    if (m) return "or:" + m;
+    if (m && !found.includes("or:" + m)) found.push("or:" + m);
   }
-  return null;
+  // 1.12.0: nennt die App mehrere (schwere Frage: GLM, sonst Nemotron) und das erste ist gerade überlastet oder zu langsam → gleich das nächste
+  return found.find((e) => !isBusy(e)) || found[0] || null;
 }
 
 /** Wie schnell ein Modell zuletzt das erste Wort lieferte (ms, gleitender Mittelwert) – bei Bildern kommt das schnellste zuerst. */
@@ -370,6 +383,9 @@ function noteSpeed(entry, ms) {
 const HEDGE = { vision: Number(env.HEDGE_VISION_MS || 6000), chat: Number(env.HEDGE_CHAT_MS || 8000), code: Number(env.HEDGE_CODE_MS || 12000) };
 
 const FAST_HEDGE = Number(env.HEDGE_FAST_MS || 2500);
+/** 1.12.0: ein Modell, das erst nachdenkt, bekommt länger Zeit, bevor zusätzlich das nächste gefragt wird. */
+const HEDGE_STRONG = { chat: Number(env.HEDGE_STRONG_MS || 10000), code: Number(env.HEDGE_STRONG_CODE_MS || 20000) };
+const hedgeMs = (task, entry, fast) => (fast ? FAST_HEDGE : (THINKS.test(entry) && HEDGE_STRONG[task]) || HEDGE[task] || 8000);
 
 async function* answer(task, system, messages, maxTokens, log, image = null, prefer = [], fast = false) {
   const entries = task === "code" ? CFG.code : task === "vision" ? CFG.vision : CFG.chat;
@@ -411,7 +427,7 @@ async function* answer(task, system, messages, maxTokens, log, image = null, pre
   launch();
   while (!winner && runs.length) {
     let hedgeTimer = null;
-    const hedge = next < order.length ? new Promise((ok) => { hedgeTimer = setTimeout(() => ok({ hedge: true }), fast ? FAST_HEDGE : HEDGE[task] || 8000); }) : null;
+    const hedge = next < order.length ? new Promise((ok) => { hedgeTimer = setTimeout(() => ok({ hedge: true }), hedgeMs(task, runs[runs.length - 1].entry, fast)); }) : null;
     const got = await Promise.race(runs.map((x) => x.first).concat(hedge ? [hedge] : []));
     clearTimeout(hedgeTimer);
     if (got.hedge) {                                   // (das Modell lässt sich Zeit – das nächste fängt parallel an)
@@ -443,6 +459,8 @@ async function* answer(task, system, messages, maxTokens, log, image = null, pre
     throw new Error(task === "vision" ? "Gerade kann sich keins der kostenlosen Modelle Bilder ansehen. Versuch es in einer Minute nochmal."
       : "Alle kostenlosen Modelle sind gerade überlastet. Versuch es in einer Minute nochmal.");
   }
+  // 1.12.0: ein Denk-Modell, das überholt wurde, ist gerade zu langsam – die nächsten Fragen gehen ein paar Minuten gleich an ein anderes
+  for (const x of runs) if (x !== winner && THINKS.test(x.entry) && x.at < winner.at) busy.set(x.entry, Date.now() + CFG.busyMs);
   stopAll(winner);                                     // (die anderen werden nicht mehr gebraucht)
   const firstMs = Date.now() - winner.at;
   const firstAt = Date.now() - t0;
@@ -512,6 +530,7 @@ function readBody(req, max = CFG.maxBody) {
 // ---------------------------------------------------------------- Den PC von unterwegs erreichen (1.10.0, siehe remote.js)
 const { Remote, okId, okBox } = require("./remote.js");
 const remote = new Remote();
+setInterval(() => remote.forget(), 3600_000).unref();
 // (pro IP großzügig: der Bildschirm holt mehrere Bilder pro Sekunde; die engen Grenzen pro PC stehen in remote.js)
 const remoteByIp = limiter(Number(env.REMOTE_PER_MINUTE || 1500), Number(env.REMOTE_PER_DAY || 500_000));
 async function handleRemote(req, res) {
@@ -536,6 +555,12 @@ async function handleRemote(req, res) {
     if (!ids.length) return send(res, 400, { error: "Kennung fehlt" });
     res.on("close", remote.wait(ids, reply, b.ms === undefined ? undefined : Number(b.ms)));
     return;
+  }
+  // 1.12.0 (Geräte-Liste): wer ist gerade da? Das Handy meldet sich damit auch selbst („who“: "phone")
+  if (path === "/v1/pc/here") {
+    const ids = Array.isArray(b.ids) ? [...new Set(b.ids)].filter(okId).slice(0, remote.L.ids) : [];
+    if (!ids.length) return send(res, 400, { error: "Kennung fehlt" });
+    return send(res, 200, { here: remote.here(ids, b.who === "phone") });
   }
   if (path === "/v1/pc/call") {
     if (!okId(b.id) || !okBox(b.box, remote.L.callBytes)) return send(res, 400, { error: "kaputte Anfrage" });
@@ -760,7 +785,7 @@ async function imagePrompt(wish, inputs, log) {
 /** "or:google/gemma-4-31b-it:free" → "Gemma 4 31B", "gemini:gemini-2.5-flash" → "Gemini 2.5 Flash" */
 function prettyModel(entry) {
   let id = String(entry || "").replace(/^(or|gemini):/, "").split("/").pop().replace(/:free$/, "").replace(/-(it|instruct|chat|preview|exp)(?=-|$)/gi, "");
-  return id.split("-").filter(Boolean).map((w) => /^\d+(\.\d+)?[bkm]$/i.test(w) ? w.toUpperCase() : /^[a-z]/.test(w) ? w[0].toUpperCase() + w.slice(1) : w).join(" ").slice(0, 40);
+  return id.split("-").filter(Boolean).map((w) => /^\d+(\.\d+)?[bkm]$|^(glm|gpt|vl|lfm)$/i.test(w) ? w.toUpperCase() : /^[a-z]/.test(w) ? w[0].toUpperCase() + w.slice(1) : w).join(" ").slice(0, 40);
 }
 // 1.6.0 – Sebastian, 14.11.: „nur die Sachen auflisten, die man wirklich bekommt“. Die starken Modelle laufen nur mit Guthaben
 // bei OpenRouter – ohne Guthaben stehen sie nicht in der Liste (und nicht auf der Kaufseite). Alle 10 Minuten nachgesehen.

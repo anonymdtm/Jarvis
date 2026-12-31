@@ -26,6 +26,11 @@ Programmieren Cohere North Mini Code, bei „Was ist das?“ ein Modell, das Bil
 - **Schutz:** Limits pro Gerät, pro IP-Adresse und für alle zusammen, Eingabeprüfung, der Schlüssel steht nur in Render.
   Details: [ANLEITUNG.md](ANLEITUNG.md).
 - **Schnell antworten:** Hängt ein Modell, fragt der Server nach ein paar Sekunden zusätzlich das nächste – wer zuerst
-  schreibt, gewinnt. Wartezeiten: `HEDGE_VISION_MS` (Bilder, 6000), `HEDGE_CHAT_MS` (8000), `HEDGE_CODE_MS` (12000).
+  schreibt, gewinnt. Wartezeiten: `HEDGE_VISION_MS` (Bilder, 6000), `HEDGE_CHAT_MS` (8000), `HEDGE_CODE_MS` (12000);
+  für Modelle, die erst nachdenken: `HEDGE_STRONG_MS` (10000) und `HEDGE_STRONG_CODE_MS` (20000).
+- **Welches Modell (1.12.0):** Reden → Gemma, schwere Fragen (die App schickt `prefer`) und Programmieren → GLM 5.3, sonst Nemotron.
+  War GLM zu langsam oder überlastet, fragt der Server fünf Minuten lang gleich das nächste. Test: `test_glm.js`.
+- **Geräte-Liste (1.12.0):** `POST /v1/pc/here` sagt, ob PC und Handy eines Paars gerade da sind (nur Kennung und Zeitpunkt, nur im
+  Arbeitsspeicher, höchstens sieben Tage).
 - **Neu bauen:** Render baut bei jedem Push auf den Zweig `proxy` selbst neu (GitHub-Verbindung für das Repo ist eingerichtet).
 - **Test auf dem eigenen Rechner:** `npm test`.

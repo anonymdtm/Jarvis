@@ -12,6 +12,9 @@
 //                                                                 "ms":0 = nur „ich bin da“, gleich zurück)
 // PC    → POST /v1/pc/answer {"cid":"…","box":"<base64>"}   ← 200 {"ok":true} (404: das Handy wartet nicht mehr)
 // Handy → POST /v1/pc/call   {"id":"…","box":"…","to":ms}   ← 200 {"box":"…"} · 503 {"error":"offline"} · 504 {"error":"timeout"}
+// beide → POST /v1/pc/here   {"ids":["…"], "who":"phone"|"pc"}   ← 200 {"here":{"<Kennung>":{"pc":{"on":true,"ago":0},"phone":{"on":false,"ago":null}}}}
+//         (1.12.0, Geräte-Liste: verknüpfte Geräte und ob sie gerade da sind. Gemerkt wird nur der Zeitpunkt, nur im Arbeitsspeicher;
+//          ago = Sekunden seit dem letzten Mal)
 "use strict";
 const crypto = require("crypto");
 
@@ -26,6 +29,9 @@ const LIMITS = {
   perMinute: 900,               // Anfragen pro Kennung und Minute (der Bildschirm holt ein paar Bilder pro Sekunde)
   bytesPerDay: 2_000_000_000,   // Daten pro Kennung und Tag (Render schenkt 100 GB im Monat – 2 GB am Tag lassen Luft)
   pcs: 5000,                    // so viele Kennungen merkt sich der Server höchstens
+  hereMs: 12_000,               // Geräte-Liste: wartet der PC gerade nicht, gilt er nach so vielen ms als weg (er fragt sofort wieder nach)
+  forgetMs: 7 * 86_400_000 - 3600_000,  // … und nach einer Woche (aufgeräumt wird stündlich) ohne Lebenszeichen ist die Kennung vergessen (so steht es auch im Datenschutz)
+  phoneMs: 45_000,              // … und ein Handy so lange nach seinem letzten Lebenszeichen als da (es meldet sich etwa alle 20 s)
 };
 
 const okId = (id) => typeof id === "string" && /^[a-f0-9]{32}$/.test(id);
@@ -37,6 +43,7 @@ class Remote {
     this.L = { ...LIMITS, ...limits };
     this.pcs = new Map();       // Kennung → { seen, waiter, queue:[call], minute:[Zeitpunkte], day, bytes }
     this.calls = new Map();     // cid → { res, timer, id, send }
+    this.handys = new Map();    // Kennung → Zeitpunkt des letzten Lebenszeichens vom Handy
   }
 
   _pc(id) {
@@ -55,9 +62,38 @@ class Remote {
     if (this.pcs.size >= this.L.pcs) for (const [id, p] of this.pcs) { if (!p.waiter) this.pcs.delete(id); if (this.pcs.size < this.L.pcs * 0.9) break; }
   }
 
+  /** Stündlich (server.js): wer sich eine Woche lang nicht gemeldet hat, wird vergessen. */
+  forget(now = Date.now()) {
+    for (const [id, p] of this.pcs) if (!p.waiter && !p.queue.length && now - p.seen > this.L.forgetMs) this.pcs.delete(id);
+    for (const [id, t] of this.handys) if (now - t > this.L.forgetMs) this.handys.delete(id);
+  }
+
   online(id) {
     const p = this.pcs.get(id);
     return !!p && (!!p.waiter || Date.now() - p.seen < this.L.onlineMs);
+  }
+
+  _phone(id) {
+    if (!this.handys.has(id) && this.handys.size >= this.L.pcs) {
+      const now = Date.now();
+      for (const [k, t] of this.handys) if (now - t > this.L.phoneMs) this.handys.delete(k);
+      while (this.handys.size >= this.L.pcs) this.handys.delete(this.handys.keys().next().value);
+    }
+    this.handys.set(id, Date.now());
+  }
+
+  /** Geräte-Liste: für jede Kennung, ob PC und Handy gerade da sind und wie lange das letzte Mal her ist (Sekunden, null = unbekannt). */
+  here(ids, fromPhone = false) {
+    const now = Date.now(), out = {};
+    for (const id of ids) {
+      if (fromPhone) this._phone(id);
+      const p = this.pcs.get(id), h = this.handys.get(id);
+      out[id] = {
+        pc: { on: !!p && (!!p.waiter || (p.seen > 0 && now - p.seen < this.L.hereMs)), ago: !p || !p.seen ? null : p.waiter ? 0 : Math.round((now - p.seen) / 1000) },
+        phone: { on: h !== undefined && now - h < this.L.phoneMs, ago: h === undefined ? null : Math.round((now - h) / 1000) },
+      };
+    }
+    return out;
   }
 
   /** Zählt Daten und Anfragen einer Kennung. → "" oder der Grund fürs Ablehnen. */
@@ -109,6 +145,7 @@ class Remote {
 
   /** Das Handy fragt den PC. send(code, obj) antwortet dem Handy (genau einmal). Gibt die Aufräum-Funktion zurück. */
   call(id, box, toMs, send) {
+    this._phone(id);
     if (!this.online(id)) { send(503, { error: "offline" }); return () => {}; }
     const p = this._pc(id);
     const why = this._count(p, box.length, true);
